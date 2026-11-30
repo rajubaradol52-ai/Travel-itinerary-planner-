@@ -1,111 +1,74 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
 body {
+    margin: 0;
     font-family: Arial, sans-serif;
-    background: #f2f6ff;
-    padding: 30px;
+    background: #f0f4ff;
+    color: #111;
 }
 
 .container {
     max-width: 800px;
-    margin: auto;
+    margin: 40px auto;
+    padding: 20px;
 }
 
 h1 {
     text-align: center;
-    margin-bottom: 5px;
+    font-size: 48px;
+    margin-bottom: 10px;
 }
 
 .subtitle {
     text-align: center;
+    font-size: 24px;
     color: #666;
-    margin-bottom: 25px;
+    margin-bottom: 40px;
 }
 
-.form-box {
+.section {
     background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-}
-
-.form-box h2 {
-    margin-bottom: 20px;
-}
-
-label {
-    display: block;
-    margin-top: 12px;
-    margin-bottom: 5px;
-    font-weight: bold;
+    padding: 40px;
+    margin-bottom: 30px;
+    border-radius: 24px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
 }
 
 input,
+select,
 textarea {
     width: 100%;
-    padding: 10px;
+    padding: 16px;
+    margin: 10px 0 20px;
     border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 15px;
-}
-
-textarea {
-    height: 80px;
-    resize: vertical;
+    border-radius: 12px;
+    font-size: 18px;
+    box-sizing: border-box;
 }
 
 button {
-    margin-top: 20px;
-    padding: 11px 20px;
-    border: none;
-    border-radius: 6px;
-    background: #2563eb;
+    background: #2864e8;
     color: white;
-    font-size: 16px;
+    padding: 16px 30px;
+    border: none;
+    border-radius: 12px;
+    font-size: 20px;
     cursor: pointer;
 }
 
 button:hover {
-    background: #1d4ed8;
+    background: #174fc5;
 }
 
-.plan-title {
-    margin: 30px 0 15px;
-}
+@media (max-width: 600px) {
+    .container {
+        margin: 20px auto;
+        padding: 15px;
+    }
 
-.trip-card {
-    background: white;
-    padding: 20px;
-    margin-bottom: 15px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
+    h1 {
+        font-size: 36px;
+    }
 
-.trip-card h3 {
-    margin-bottom: 10px;
-}
-
-.trip-card p {
-    margin: 7px 0;
-}
-
-.delete-btn {
-    background: #dc2626;
-    margin-right: 8px;
-}
-
-.delete-btn:hover {
-    background: #b91c1c;
-}
-
-.edit-btn {
-    background: #f59e0b;
-}
-
-.edit-btn:hover {
-    background: #d97706;
+    .section {
+        padding: 25px;
+    }
 }
