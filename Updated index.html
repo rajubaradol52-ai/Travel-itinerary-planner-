@@ -1,94 +1,452 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Travel Itinerary Planner</title>
-    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f4ff;
+            color: #111;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 20px;
+            color: #666;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 22px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 18px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 17px;
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            background: #2864e8;
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #174fc5;
+        }
+
+        .delete-btn {
+            background: #e53935;
+            padding: 10px 15px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .delete-btn:hover {
+            background: #b71c1c;
+        }
+
+        .item {
+            background: #f8faff;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #e0e7f5;
+        }
+
+        .item h3 {
+            margin-top: 0;
+            color: #2864e8;
+        }
+
+        .budget-info {
+            font-size: 20px;
+            margin-top: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+
+            header h1 {
+                font-size: 32px;
+            }
+
+            .card {
+                padding: 22px;
+            }
+
+            h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
 </head>
 
 <body>
+
+<div class="container">
 
     <header>
         <h1>✈️ Travel Itinerary Planner</h1>
         <p>Plan your trip, manage expenses and enjoy your journey.</p>
     </header>
 
-    <main>
+    <!-- Add Travel Plan -->
+    <section class="card">
 
-        <!-- Travel Planner -->
-        <section class="planner">
-            <h2>📍 Add Travel Plan</h2>
+        <h2>📍 Add Travel Plan</h2>
 
+        <form id="travelForm">
+
+            <label>Destination</label>
             <input type="text" id="destination"
-                   placeholder="Enter destination">
+                   placeholder="Enter destination" required>
 
-            <input type="date" id="travelDate">
+            <label>Date</label>
+            <input type="date" id="date" required>
 
+            <label>Activity</label>
             <input type="text" id="activity"
-                   placeholder="Enter activity">
+                   placeholder="Enter activity" required>
 
-            <button onclick="addPlan()">➕ Add Plan</button>
-        </section>
+            <label>Travel Details</label>
+            <input type="text" id="travelDetails"
+                   placeholder="Example: Train - 8:00 AM">
 
-        <!-- Itinerary -->
-        <section class="itinerary">
-            <h2>🗺️ My Itinerary</h2>
+            <label>Notes</label>
+            <textarea id="notes"
+                      placeholder="Enter additional notes"
+                      rows="4"></textarea>
 
-            <div id="plans">
-                <p class="empty">No travel plans added yet.</p>
-            </div>
-        </section>
+            <button type="submit">➕ Add Plan</button>
 
-        <!-- Budget -->
-        <section class="budget-section">
-            <h2>💰 Trip Budget</h2>
+        </form>
 
-            <input type="number" id="budget"
-                   placeholder="Enter your budget">
+    </section>
 
-            <button onclick="showBudget()">💵 Set Budget</button>
+    <!-- My Itinerary -->
+    <section class="card">
 
-            <p id="budgetResult"></p>
-        </section>
+        <h2>🗺️ My Itinerary</h2>
 
-        <!-- Expense Tracker -->
-        <section class="expense-section">
-            <h2>🧾 Expense Tracker</h2>
+        <div id="itineraryList">
+            <p>No travel plans added yet.</p>
+        </div>
 
-            <input type="text" id="expenseName"
-                   placeholder="Expense description">
+    </section>
 
+    <!-- Trip Budget -->
+    <section class="card">
+
+        <h2>💰 Trip Budget</h2>
+
+        <label>Enter your budget (₹)</label>
+
+        <input type="number" id="budget"
+               placeholder="Enter your budget"
+               min="0">
+
+        <button onclick="setBudget()">💵 Set Budget</button>
+
+        <p class="budget-info">
+            Total Budget: ₹<span id="totalBudget">0</span>
+        </p>
+
+    </section>
+
+    <!-- Expense Tracker -->
+    <section class="card">
+
+        <h2>🧾 Expense Tracker</h2>
+
+        <form id="expenseForm">
+
+            <label>Expense Description</label>
+            <input type="text" id="expenseDescription"
+                   placeholder="Expense description" required>
+
+            <label>Expense Amount (₹)</label>
             <input type="number" id="expenseAmount"
-                   placeholder="Enter expense amount">
+                   placeholder="Enter expense amount"
+                   min="0.01" step="0.01" required>
 
-            <button onclick="addExpense()">➕ Add Expense</button>
+            <button type="submit">➕ Add Expense</button>
 
-            <div class="expense-summary">
-                <div>
-                    <span>Total Expenses</span>
-                    <strong id="totalExpenses">₹0</strong>
-                </div>
+        </form>
 
-                <div>
-                    <span>Remaining Budget</span>
-                    <strong id="remainingBudget">₹0</strong>
-                </div>
-            </div>
+        <p class="budget-info">
+            Total Expenses: ₹<span id="totalExpenses">0</span>
+        </p>
 
-            <div id="expenses">
-                <p class="empty">No expenses added yet.</p>
-            </div>
-        </section>
+        <p class="budget-info">
+            Remaining Budget: ₹<span id="remainingBudget">0</span>
+        </p>
 
-    </main>
+        <div id="expenseList">
+            <p>No expenses added yet.</p>
+        </div>
 
-    <footer>
-        <p>✈️ Travel Itinerary Planner</p>
-        <p>Plan Smart • Travel Better</p>
-    </footer>
+    </section>
 
-    <script src="script.js"></script>
+</div>
+
+<footer>
+    ✈️ Travel Itinerary Planner
+    <br>
+    Plan Smart • Travel Better
+</footer>
+
+<script>
+
+    let travelPlans = [];
+    let expenses = [];
+    let totalBudget = 0;
+
+    // Add Travel Plan
+    document.getElementById("travelForm")
+        .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const plan = {
+            destination: document.getElementById("destination").value,
+            date: document.getElementById("date").value,
+            activity: document.getElementById("activity").value,
+            travelDetails: document.getElementById("travelDetails").value,
+            notes: document.getElementById("notes").value
+        };
+
+        travelPlans.push(plan);
+
+        displayPlans();
+
+        this.reset();
+    });
+
+    // Display Travel Plans
+    function displayPlans() {
+
+        const list = document.getElementById("itineraryList");
+
+        list.innerHTML = "";
+
+        if (travelPlans.length === 0) {
+            list.innerHTML = "<p>No travel plans added yet.</p>";
+            return;
+        }
+
+        travelPlans.forEach(function(plan, index) {
+
+            const item = document.createElement("div");
+            item.className = "item";
+
+            const title = document.createElement("h3");
+            title.textContent = plan.destination;
+
+            const date = document.createElement("p");
+            date.textContent = "📅 Date: " + plan.date;
+
+            const activity = document.createElement("p");
+            activity.textContent = "🎯 Activity: " + plan.activity;
+
+            const travel = document.createElement("p");
+            travel.textContent = "🚆 Travel: " + plan.travelDetails;
+
+            const notes = document.createElement("p");
+            notes.textContent = "📝 Notes: " + plan.notes;
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "delete-btn";
+            deleteButton.textContent = "Delete Plan";
+
+            deleteButton.onclick = function() {
+                travelPlans.splice(index, 1);
+                displayPlans();
+            };
+
+            item.appendChild(title);
+            item.appendChild(date);
+            item.appendChild(activity);
+            item.appendChild(travel);
+            item.appendChild(notes);
+            item.appendChild(deleteButton);
+
+            list.appendChild(item);
+        });
+    }
+
+    // Set Budget
+    function setBudget() {
+
+        const value = document.getElementById("budget").value;
+
+        if (value === "" || Number(value) < 0) {
+            alert("Please enter a valid budget.");
+            return;
+        }
+
+        totalBudget = Number(value);
+
+        document.getElementById("totalBudget").textContent =
+            totalBudget.toFixed(2);
+
+        updateBudget();
+    }
+
+    // Add Expense
+    document.getElementById("expenseForm")
+        .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const description =
+            document.getElementById("expenseDescription").value;
+
+        const amount =
+            Number(document.getElementById("expenseAmount").value);
+
+        if (amount <= 0) {
+            alert("Enter a valid expense amount.");
+            return;
+        }
+
+        expenses.push({
+            description: description,
+            amount: amount
+        });
+
+        displayExpenses();
+        updateBudget();
+
+        this.reset();
+    });
+
+    // Display Expenses
+    function displayExpenses() {
+
+        const list = document.getElementById("expenseList");
+
+        list.innerHTML = "";
+
+        if (expenses.length === 0) {
+            list.innerHTML = "<p>No expenses added yet.</p>";
+            return;
+        }
+
+        expenses.forEach(function(expense, index) {
+
+            const item = document.createElement("div");
+            item.className = "item";
+
+            const title = document.createElement("h3");
+            title.textContent = expense.description;
+
+            const amount = document.createElement("p");
+            amount.textContent =
+                "Amount: ₹" + expense.amount.toFixed(2);
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "delete-btn";
+            deleteButton.textContent = "Delete Expense";
+
+            deleteButton.onclick = function() {
+                expenses.splice(index, 1);
+                displayExpenses();
+                updateBudget();
+            };
+
+            item.appendChild(title);
+            item.appendChild(amount);
+            item.appendChild(deleteButton);
+
+            list.appendChild(item);
+        });
+    }
+
+    // Update Budget
+    function updateBudget() {
+
+        let totalExpenses = 0;
+
+        expenses.forEach(function(expense) {
+            totalExpenses += expense.amount;
+        });
+
+        const remaining = totalBudget - totalExpenses;
+
+        document.getElementById("totalExpenses").textContent =
+            totalExpenses.toFixed(2);
+
+        document.getElementById("remainingBudget").textContent =
+            remaining.toFixed(2);
+    }
+
+</script>
 
 </body>
 </html>
